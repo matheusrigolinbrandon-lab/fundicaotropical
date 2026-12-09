@@ -13,6 +13,7 @@ const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["400", "500", "600"
 export const viewport: Viewport = { themeColor: "#080807", width: "device-width", initialScale: 1 };
 
 export const metadata: Metadata = {
+  verification: { google: "TfCXFQFigBEchONqoaBOWxhuXJvv-sHkKKRJg_O4LAA" },
   metadataBase: new URL(SITE.url),
   title: {
     default: "Fundição Tropical | Fundição artesanal de bronze e alumínio em Maringá PR",
