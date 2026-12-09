@@ -1,5 +1,6 @@
 "use client";
 
+import PieceImg from "@/components/PieceImg";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -272,7 +273,7 @@ export default function HomeExperience() {
                 <div className="plinth">
                   <span className="n">0{i + 1}</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={COVER[c.slug]} alt={`${c.title} — peça do catálogo Fundição Tropical`} loading="lazy" />
+                  <PieceImg src={COVER[c.slug]} alt={`${c.title} — peça do catálogo Fundição Tropical`} />
                   <span className="floor" />
                 </div>
                 <h3>{c.title}</h3>

@@ -53,14 +53,17 @@ const jsonLd = {
   foundingDate: "1985",
   address: { "@type": "PostalAddress", addressLocality: "Maringá", addressRegion: "PR", addressCountry: "BR" },
   areaServed: { "@type": "Country", name: "Brasil" },
-  contactPoint: { "@type": "ContactPoint", telephone: "+55-44-99725-3199", contactType: "sales", availableLanguage: "Portuguese" },
+  contactPoint: { "@type": "ContactPoint", telephone: "+55-44-98831-3733", contactType: "sales", availableLanguage: "Portuguese" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${cond.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.theme='light'}catch(e){}",
+          }} />
         <Header />
         <main>{children}</main>
         <Footer />

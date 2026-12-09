@@ -1,8 +1,9 @@
 "use client";
 
+import PieceImg from "@/components/PieceImg";
 import { useEffect, useMemo, useState } from "react";
 import { categories, findProduct, SHORT, COVER } from "@/lib/catalog";
-import { whatsappUrl } from "@/lib/site";
+import { whatsappUrl, productUrl } from "@/lib/site";
 import { WhatsIcon } from "./WhatsFloat";
 
 const CUSTOM = "sob-encomenda";
@@ -44,7 +45,7 @@ export default function QuoteForm() {
   const message = useMemo(() => {
     const l = ["Olá! Vim pelo site da Fundição Tropical e gostaria de solicitar um orçamento.", ""];
     l.push(`Categoria: ${cat === CUSTOM ? "Produto sob encomenda" : category?.title ?? "-"}`);
-    if (product) l.push(`Código: ${product.code}`, `Produto: ${product.name}`);
+    if (product) l.push(`Código: ${product.code}`, `Produto: ${product.name}`, `Foto da peça: ${productUrl(product.code)}`);
     else if (cat !== CUSTOM) l.push("Produto: ainda não escolhi, preciso de orientação");
     if (finish) l.push(`Acabamento: ${finish}`);
     if (qty && qty !== "1") l.push(`Quantidade: ${qty}`);
@@ -92,7 +93,7 @@ export default function QuoteForm() {
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={COVER[c.slug]} alt="" loading="lazy" />
+                <PieceImg src={COVER[c.slug]} alt="" />
                 <b>{SHORT[c.slug]}</b>
               </button>
             ))}
@@ -129,7 +130,7 @@ export default function QuoteForm() {
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt="" loading="lazy" />
+                <PieceImg src={p.image} alt="" />
                 <small>{p.code}</small>
                 <b>{p.name}</b>
               </button>

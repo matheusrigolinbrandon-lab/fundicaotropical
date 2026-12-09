@@ -1,5 +1,6 @@
 "use client";
 
+import PieceImg from "@/components/PieceImg";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { categories, declaredTotal, SHORT, type Category, type Product } from "@/lib/catalog";
@@ -140,7 +141,7 @@ function Card({ row, onOpen }: { row: Row; onOpen: () => void }) {
     <article className="pcard">
       <button className="ph" onClick={onOpen} aria-label={`Ver detalhes de ${p.name}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt={p.name} loading="lazy" />
+        <PieceImg src={p.image} alt={p.name} />
         {p.badge && <span className="badge">{p.badge}</span>}
       </button>
       <div className="bd">
@@ -185,7 +186,7 @@ function ProductModal({ row, onClose }: { row: Row; onClose: () => void }) {
         </button>
         <button className={`modal-img ${zoom ? "zoom" : ""}`} onClick={() => setZoom(!zoom)} aria-label={zoom ? "Reduzir imagem" : "Ampliar imagem"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.image} alt={p.name} />
+          <PieceImg src={p.image} alt={p.name} eager />
         </button>
         <div className="modal-info">
           <span className="eyebrow">{c.title}</span>

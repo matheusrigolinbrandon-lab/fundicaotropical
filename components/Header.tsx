@@ -38,6 +38,18 @@ export default function Header() {
     };
   }, [pathname]);
 
+  const [light, setLight] = useState(false);
+  useEffect(() => setLight(document.documentElement.dataset.theme === "light"), []);
+  const toggleTheme = () => {
+    const next = !light;
+    setLight(next);
+    if (next) document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem("tema", next ? "claro" : "escuro");
+    } catch {}
+  };
+
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -66,6 +78,23 @@ export default function Header() {
             WhatsApp
           </a>
         </nav>
+        <button
+          className="theme-btn"
+          onClick={toggleTheme}
+          aria-label={light ? "Mudar para o modo escuro" : "Mudar para o modo claro"}
+          title={light ? "Modo escuro" : "Modo claro"}
+        >
+          {light ? (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          ) : (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+            </svg>
+          )}
+        </button>
         <button
           className={`burger ${open ? "open" : ""}`}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
